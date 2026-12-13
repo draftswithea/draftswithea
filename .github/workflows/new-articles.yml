@@ -1,4 +1,4 @@
-name: Update Medium Articles
+name: Update Blog Articles
 
 on:
   schedule:
@@ -16,10 +16,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Update Medium articles
+      - name: Update blog articles
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
-          feed_list: "https://medium.com/feed/@draftswithea"
+          feed_list: "https://draftswithea.com/rss.xml"
           max_post_count: 5
-          template: "$newline$newline- [$title]($url) — $date"
+          template: "$newline$newline- [$title]($url) · $date"
           date_format: "mmm dd, yyyy"
